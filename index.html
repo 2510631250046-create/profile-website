@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Savina | Portfolio</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff6f6;
+}
+
+.navbar {
+    background: #ffc9c9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 60px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.navbar nav a {
+    margin-right: 25px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+}
+
+.contact-btn {
+    padding: 8px 16px;
+    border: 2px solid #000;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 90px 100px;
+}
+
+.hero-text h1 {
+    font-size: 46px;
+}
+
+.hero-text span {
+    color: #ff4d6d;
+}
+
+.tagline {
+    margin: 15px 0;
+}
+
+.work-btn {
+    background: none;
+    border: none;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero-image img {
+    width: 250px;
+    border-radius: 5px;
+    box-shadow: 5px 10px 0 #000;
+}
+
+.about-page {
+    padding: 100px;
+    display: flex;
+    justify-content: center;
+}
+
+.about-card {
+    background: #ffecec;
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 10px 10px 0 #000;
+}
+
+.about-image img {
+    width: 350 px;
+    border-radius: 15px;
+    box-shadow: 5px 10px 0 #000;
+}
+
+.skills {
+    padding: 80px;
+    text-align: center;
+}
+
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.skill-card {
+    background: #ffdede;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 #000;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 98;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contact-drawer {
+    position: fixed;
+    top: 0;
+    right: -380px;
+    width: 360px;
+    height: 100vh;
+    background: #fff0f5;
+    padding: 70px 30px 40px;   
+    transition: 0.4s ease;
+    z-index: 99;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+}
+
+.contact-drawer.active {
+    right: 0;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.contact-drawer h2 {
+    margin-bottom: 30px;
+}
+
+.contact-drawer p {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <a href="#home">
+            <img src="bunny.png" alt="bunny logo">
+        </a>
+        <span>Haya</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skill</a>
+        <button class="contact-btn" onclick="openContact()">Contact Me</button>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h1>Hi, I’m <br><span>Savina Hayati Ramadhani</span></h1>
+        <p class="tagline">This is my first mini project🌸</p>
+        <button class="work-btn" onclick="scrollToSection('skills')">View my skill →</button>
+    </div>
+
+    <div class="hero-image">
+        <img src="gyj.jfif" alt="profile">
+    </div>
+</section>
+
+<section id="about" class="about-page">
+    <div class="about-card">
+        <div class="about-image">
+            <img src="gyj2.jfif" alt="Savina">
+        </div>
+        <div class="about-content">
+            <h2>About Me</h2>
+            <p>
+                Hi! I’m <b>Savina Hayati Ramadhani</b>, A student majoring in Information Systems at Singaperbangsa University, Karawang, with data processing skills in computer systems.
+                I have experience with projects involving data processing and data entry into computer systems or databases. 
+            </p>
+            <p>
+                I have a strong interest in data analysis and data entry.
+                I also have expertise in modern dance and am involved in a modern dance community to pursue my hobby and develop my teamwork, discipline, and self-expression skills.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="skills">
+    <h2>My Skills</h2>
+
+    <div class="skill-container">
+        <div class="skill-card">🌷 Abilities<br><small>Microsoft Office, Leadership, Teamwork, Problem Solving, and Public Relations.</small></div>
+        <div class="skill-card">🌸 Software:<br><small>Microsoft Word, Microsoft PowerPoint, Google Workspace (Google Meet, Docs),  Social Media (Instagram, TikTok), Gmail, Canva, and Zoom.</small></div>
+        <div class="skill-card">🌺 Fluent<br><small>Indonesian, English (Beginner)</small></div>
+    </div>
+</section>
+
+<div id="overlay" class="overlay" onclick="closeContact()"></div>
+
+<div id="contactDrawer" class="contact-drawer">
+    <button class="close-btn" onclick="closeContact()">✕</button>
+    <h2>Get in Touch</h2>
+
+    <div class="contact-item">📧 savinahayar@gmail.com</div>
+    <div class="contact-item">📞 +62 858 1008 1249</div>
+    <div class="contact-item">📍 Indonesia</div>
+
+    <hr>
+
+    <div class="social">
+        <span>🌸</span><span>🌷</span><span>🌼</span><span>🌺</span>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
